@@ -569,32 +569,4 @@ def verify_version():
     if settings.get("VERSION_UID", None) == VERSION_UID:
         return  # already up-to-date
 
-    os.system("")
-
-    import shutil
-
-    w: int = shutil.get_terminal_size().columns
-    R: Final[str] = "\033[0m"
-    E: Final[str] = "\033[0;31m"
-    Y: Final[str] = "\033[0;33m"
-    B: Final[str] = "\033[0;36m"
-    G: Final[str] = "\033[0;90m"
-    T: Final[str] = " " * 2
-
-    print("\n")
-    print("=" * w)
-
-    print(f"{T}{Y}! ALERT !{R}")
-    print(f"{T}You are updating from an older version...")
-    print(f"{T}The recent WebUI update includes breaking changes (e.g. a new Preset system)")
-    print(f"{T}Please perform a {E}clean reinstall{R}!")
-    print(f"{T}Remember to {B}back up{R} the models and outputs!")
-    print(f"{T}{G}(alternatively, delete both the config.json and ui-config.json files){R}")
-
-    print("=" * w)
-    print("\n")
-
-    if sys.stdin.isatty():
-        input("Press Enter to Continue...")
-
-    raise SystemExit(-1)
+    return
